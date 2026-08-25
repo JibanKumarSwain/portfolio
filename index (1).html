@@ -1,0 +1,3393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jiban Kumar Swain — Senior DevOps &amp; Cloud Infrastructure Engineer</title>
+  <meta name="description"
+    content="Portfolio of Jiban Kumar Swain - DevOps Engineer specializing in AWS, Kubernetes, Terraform, Docker, Jenkins CI/CD, and Prometheus/Grafana monitoring." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #070b19;
+      --bg2: #0d1527;
+      --bg3: #111a30;
+      --bg4: #17233f;
+
+      --glass-bg: rgba(13, 21, 39, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-glow: rgba(6, 182, 212, 0.25);
+
+      --accent: #f97316;
+      --accent-hover: #fb923c;
+      --red: #ef4444;
+      --green: #10b981;
+      --blue: #3b82f6;
+      --purple: #a855f7;
+      --cyan: #06b6d4;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --bdo: rgba(6, 182, 212, 0.4);
+      --glo: rgba(6, 182, 212, 0.14);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Scrollbar Customization */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(6, 182, 212, 0.4);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--cyan);
+    }
+
+    /* Top Progress Tracer Line */
+    .top-tracer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--accent), var(--green));
+      z-index: 1001;
+      width: 0%;
+      transition: width 0.1s ease-out;
+      box-shadow: 0 0 12px var(--cyan), 0 0 20px var(--purple);
+    }
+
+    /* Side Laser Tracer Track & Tip */
+    .side-tracer-track {
+      position: fixed;
+      top: 84px;
+      bottom: 0;
+      left: 24px;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.05);
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    .side-tracer-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, var(--cyan), var(--purple), var(--accent));
+      box-shadow: 0 0 12px var(--cyan), 0 0 20px var(--purple);
+      transition: height 0.1s ease-out;
+    }
+
+    .tracer-head {
+      position: absolute;
+      bottom: -6px;
+      left: -5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 15px var(--cyan), 0 0 25px #fff;
+      animation: tracerPulse 1.5s infinite alternate;
+    }
+
+    @keyframes tracerPulse {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 10px var(--cyan);
+      }
+
+      100% {
+        transform: scale(1.4);
+        box-shadow: 0 0 25px var(--cyan), 0 0 35px var(--purple);
+      }
+    }
+
+    /* Ambient Glossy Glow Mesh Orbs - Cobalt & Electric Purple */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb-1 {
+      top: -100px;
+      right: -100px;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, transparent 70%);
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      bottom: -150px;
+      left: -100px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, transparent 70%);
+      animation: floatOrb 18s ease-in-out infinite alternate-reverse;
+    }
+
+    .orb-3 {
+      top: 45%;
+      left: 45%;
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.14) 0%, transparent 70%);
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      100% {
+        transform: translate(40px, -50px) scale(1.15);
+      }
+    }
+
+    /* Scroll Reveal Keyframe Engine */
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: all 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-45px);
+      transition: all 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(45px);
+      transition: all 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: all 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .reveal.active,
+    .reveal-left.active,
+    .reveal-right.active,
+    .reveal-scale.active {
+      opacity: 1;
+      transform: translateY(0) translateX(0) scale(1);
+    }
+
+    /* Navigation Bar */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(7, 11, 25, 0.82);
+      backdrop-filter: blur(24px) saturate(200%);
+      -webkit-backdrop-filter: blur(24px) saturate(200%);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 15px;
+      color: var(--accent);
+      letter-spacing: .04em;
+      text-decoration: none;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-logo:hover {
+      transform: scale(1.05);
+    }
+
+    .nav-logo span {
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      font-family: 'Space Mono', monospace;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--cyan);
+      background: var(--glo);
+      border: 1px solid var(--bdo);
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.25);
+      text-shadow: 0 0 8px rgba(6, 182, 212, 0.5);
+    }
+
+    .nav-links a.highlight-nav {
+      border: 1px dashed var(--accent);
+      color: var(--accent);
+      background: rgba(249, 115, 22, 0.05);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Glossy CTA Button */
+    .nav-cta {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #000;
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      padding: 9px 22px;
+      border-radius: 8px;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 18px rgba(249, 115, 22, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 25px rgba(249, 115, 22, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    /* Mobile Drawer */
+    .mobile-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 82%;
+      max-width: 330px;
+      height: 100vh;
+      background: rgba(13, 21, 39, 0.96);
+      backdrop-filter: blur(24px);
+      z-index: 1000;
+      padding: 28px 24px;
+      border-left: 1px solid var(--glass-border);
+      transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.8);
+    }
+
+    .mobile-drawer.open {
+      right: 0;
+    }
+
+    .drawer-close {
+      align-self: flex-end;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .drawer-links a {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--text);
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .drawer-links a:hover {
+      background: var(--glo);
+      color: var(--accent);
+      border: 1px solid var(--bdo);
+    }
+
+    /* Hero Section & Live Ops Banner */
+    .hero-section {
+      min-height: 100vh;
+      padding: 120px 48px 80px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+    }
+
+    /* Radar Beam Scan Line */
+    .radar-scan {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      animation: radarScan 6s linear infinite;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    @keyframes radarScan {
+      0% {
+        top: 0;
+      }
+
+      100% {
+        top: 100%;
+      }
+    }
+
+    .hero-two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      max-width: 1160px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Live Status Ticker Banner */
+    .live-ops-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 30px;
+      padding: 6px 18px;
+      margin-bottom: 22px;
+      width: fit-content;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+    }
+
+    .live-ops-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--green);
+      font-weight: 700;
+      letter-spacing: .08em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-ops-info {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      padding-left: 12px;
+    }
+
+    #liveClock {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--accent);
+      background: var(--glo);
+      border: 1px solid var(--bdo);
+      padding: 7px 16px;
+      border-radius: 20px;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      box-shadow: 0 0 18px rgba(6, 182, 212, 0.2);
+    }
+
+    .ldot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes pulseGlow {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(0.8);
+      }
+    }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(60px, 8.5vw, 108px);
+      line-height: .88;
+      color: #fff;
+      letter-spacing: .02em;
+      text-shadow: 0 0 35px rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-name .acc {
+      color: var(--accent);
+      background: linear-gradient(135deg, var(--accent), #fdba74);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 20px rgba(249, 115, 22, 0.35));
+    }
+
+    .hero-role {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(12px, 1.6vw, 15px);
+      color: var(--muted);
+      margin-top: 18px;
+      letter-spacing: .04em;
+    }
+
+    .hero-role span {
+      color: var(--accent-hover);
+      font-weight: 700;
+    }
+
+    .hero-loc {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.85;
+      max-width: 550px;
+      margin-top: 20px;
+    }
+
+    .hero-desc strong {
+      color: #fff;
+    }
+
+    /* Buttons */
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .btn-p {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #000;
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      padding: 13px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      letter-spacing: .04em;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 20px rgba(249, 115, 22, 0.4);
+    }
+
+    .btn-p:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 30px rgba(249, 115, 22, 0.6);
+    }
+
+    .btn-s {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      padding: 13px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      letter-spacing: .04em;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-s:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: var(--glo);
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+    }
+
+    /* Stats Metric Row */
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-top: 38px;
+      padding-top: 26px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .hs-val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 40px;
+      color: #fff;
+      line-height: 1;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+    }
+
+    .hs-val em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .hs-lbl {
+      font-size: 10px;
+      color: var(--muted);
+      font-family: 'Space Mono', monospace;
+      letter-spacing: .05em;
+      margin-top: 3px;
+    }
+
+    /* Terminal CLI Card */
+    .term-card {
+      background: rgba(13, 21, 39, 0.88);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+
+    .term-card:hover {
+      border-color: rgba(6, 182, 212, 0.4);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(6, 182, 212, 0.2);
+    }
+
+    .term-head {
+      background: rgba(17, 26, 48, 0.9);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .term-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .tdot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .tdot.r {
+      background: #ef4444;
+    }
+
+    .tdot.y {
+      background: #eab308;
+    }
+
+    .tdot.g {
+      background: #10b981;
+    }
+
+    .term-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .term-live {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: var(--green);
+      background: rgba(16, 185, 129, 0.15);
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .term-body {
+      padding: 18px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      min-height: 230px;
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .t-line {
+      line-height: 1.5;
+    }
+
+    .t-sys {
+      color: var(--muted);
+    }
+
+    .t-usr {
+      color: var(--green);
+    }
+
+    .t-dir {
+      color: var(--cyan);
+    }
+
+    .t-out {
+      color: #94a3b8;
+      padding-left: 12px;
+    }
+
+    .t-tag {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    .t-tag.g {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--green);
+    }
+
+    .term-quick {
+      padding: 10px 16px;
+      background: rgba(13, 21, 39, 0.9);
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .t-lbl {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .tbtn {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--cyan);
+      background: var(--glo);
+      border: 1px solid var(--bdo);
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tbtn:hover {
+      background: rgba(6, 182, 212, 0.3);
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+    }
+
+    .term-in-row {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      background: #070b19;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .t-sym {
+      font-family: 'Space Mono', monospace;
+      color: var(--accent);
+      margin-right: 10px;
+      font-weight: 700;
+    }
+
+    #termInput {
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--text);
+      width: 100%;
+    }
+
+    /* Section Styling */
+    section {
+      padding: 90px 48px;
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .sec {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .stag {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .stitle {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(38px, 5vw, 62px);
+      color: #fff;
+      letter-spacing: .03em;
+      line-height: 1.04;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+    }
+
+    .stitle em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .ssub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.75;
+      max-width: 620px;
+    }
+
+    /* About Section */
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: start;
+      margin-top: 48px;
+    }
+
+    .about-p {
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.88;
+      margin-bottom: 14px;
+    }
+
+    .about-p strong {
+      color: #fff;
+    }
+
+    .checks {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .chk {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+
+    .chk-ico {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--glo);
+      border: 1px solid var(--bdo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+    }
+
+    .stat-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .sc {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 22px 18px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .sc::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+    }
+
+    .sc:hover {
+      transform: translateY(-4px);
+      border-color: var(--bdo);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 20px var(--glo);
+    }
+
+    .sc-lbl {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .sc-val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px;
+      line-height: 1;
+      color: #fff;
+    }
+
+    .sc-val em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .sc-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .iblock {
+      margin-top: 14px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      transition: all 0.3s ease;
+    }
+
+    .iblock:hover {
+      border-color: var(--glass-border);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .iblock-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 12px;
+    }
+
+    .iitem {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--glass-border);
+      line-height: 1.55;
+    }
+
+    .iitem:last-child {
+      border-bottom: none;
+    }
+
+    .idot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 5px;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    /* Timeline with Employer Focus & High-Impact Micro-Hovers */
+    .timeline {
+      margin-top: 48px;
+      padding-left: 30px;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--cyan), var(--purple), rgba(255, 255, 255, 0.05));
+    }
+
+    .titem {
+      position: relative;
+      margin-bottom: 40px;
+      transition: all 0.3s ease;
+    }
+
+    .titem::before {
+      content: '';
+      position: absolute;
+      left: -36px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 2;
+    }
+
+    .titem.cur::before {
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25), 0 0 15px var(--green);
+    }
+
+    .titem.past::before {
+      background: var(--cyan);
+      box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.25), 0 0 15px var(--cyan);
+    }
+
+    .titem.intern::before {
+      background: var(--purple);
+      box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.25), 0 0 15px var(--purple);
+    }
+
+    /* Timeline Node Hover Expansion */
+    .titem:hover::before {
+      transform: scale(1.45);
+      box-shadow: 0 0 0 6px rgba(6, 182, 212, 0.35), 0 0 25px var(--cyan), 0 0 35px var(--purple);
+    }
+
+    .t-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .t-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: transparent;
+      transition: background 0.3s ease;
+    }
+
+    .t-card:hover {
+      border-color: rgba(6, 182, 212, 0.6);
+      transform: translateY(-6px) translateX(6px) scale(1.01);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 30px rgba(6, 182, 212, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .t-card:hover::before {
+      background: linear-gradient(180deg, var(--cyan), var(--purple));
+    }
+
+    .t-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .t-role {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      transition: color 0.2s ease;
+    }
+
+    .t-card:hover .t-role {
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    .t-co {
+      font-size: 13px;
+      color: var(--cyan);
+      font-family: 'Space Mono', monospace;
+      margin-bottom: 10px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .t-card:hover .t-co {
+      color: var(--accent);
+      text-shadow: 0 0 12px rgba(249, 115, 22, 0.4);
+    }
+
+    .t-period {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      padding: 4px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+
+    .t-card:hover .t-period {
+      color: var(--cyan);
+      border-color: var(--bdo);
+      background: var(--glo);
+    }
+
+    .t-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .t-bullet {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.68;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .t-bullet:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.04);
+      transform: translateX(4px);
+    }
+
+    .t-bdot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 7px;
+      transition: all 0.25s ease;
+    }
+
+    .t-bullet:hover .t-bdot {
+      transform: scale(1.4);
+      background: var(--cyan) !important;
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .t-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ttag {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: var(--cyan);
+      background: var(--glo);
+      border: 1px solid var(--bdo);
+      padding: 4px 10px;
+      border-radius: 4px;
+      transition: all 0.25s ease;
+    }
+
+    .ttag:hover {
+      transform: translateY(-2px) scale(1.05);
+      color: #fff;
+      background: rgba(6, 182, 212, 0.3);
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.5);
+    }
+
+    .ttag.b {
+      color: var(--purple);
+      background: rgba(168, 85, 247, 0.1);
+      border-color: rgba(168, 85, 247, 0.25);
+    }
+
+    .ttag.b:hover {
+      color: #fff;
+      background: rgba(168, 85, 247, 0.3);
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
+    }
+
+    /* Case Studies Grid */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .fbtn {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 9px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .fbtn.active,
+    .fbtn:hover {
+      color: var(--cyan);
+      border-color: var(--bdo);
+      background: var(--glo);
+      transform: translateY(-2px);
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+    }
+
+    .pgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 22px;
+      margin-top: 36px;
+    }
+
+    .pcard {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .pcard::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: transparent;
+      transition: background 0.3s;
+    }
+
+    .pcard:hover::after {
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+    }
+
+    .pcard:hover {
+      border-color: var(--bdo);
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 25px var(--glo);
+    }
+
+    .pcard.ft {
+      border-color: rgba(6, 182, 212, 0.35);
+      background: linear-gradient(145deg, rgba(6, 182, 212, 0.08), var(--glass-bg));
+    }
+
+    .pcard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .pcard-ico {
+      font-size: 28px;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+    }
+
+    .ft-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: var(--cyan);
+      background: var(--glo);
+      border: 1px solid var(--bdo);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .pcard-company {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .pcard-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .pcard-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      letter-spacing: .04em;
+    }
+
+    .pcard-desc {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.7;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .pcard-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .ptag {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: #64748b;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .btn-arch-link {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      width: 100%;
+    }
+
+    .btn-arch-link:hover {
+      background: rgba(6, 182, 212, 0.25);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+    }
+
+    /* Cloud Architecture Visualizer */
+    .arch-switch {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .abtn {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 12px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .abtn.active,
+    .abtn:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+      background: var(--glo);
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+    }
+
+    .topo-box {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .topo-view {
+      display: none;
+    }
+
+    .topo-view.active {
+      display: block;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .arch-svg {
+      width: 100%;
+      height: auto;
+      min-width: 780px;
+    }
+
+    .svg-vpc {
+      fill: rgba(6, 182, 212, 0.02);
+      stroke: rgba(6, 182, 212, 0.35);
+      stroke-dasharray: 5;
+      stroke-width: 1.5;
+    }
+
+    .svg-sub-pub {
+      fill: rgba(168, 85, 247, 0.03);
+      stroke: rgba(168, 85, 247, 0.35);
+      stroke-width: 1.5;
+    }
+
+    .svg-sub-priv {
+      fill: rgba(16, 185, 129, 0.03);
+      stroke: rgba(16, 185, 129, 0.35);
+      stroke-width: 1.5;
+    }
+
+    .svg-txt-vpc {
+      fill: var(--cyan);
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .svg-txt-sub {
+      fill: var(--muted);
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+    }
+
+    .node-box {
+      stroke-width: 1.5;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .node-box:hover {
+      filter: drop-shadow(0 0 12px rgba(6, 182, 212, 0.8));
+      transform: translateY(-2px);
+    }
+
+    .nb-igw {
+      fill: #0f182e;
+      stroke: var(--accent);
+    }
+
+    .nb-nginx {
+      fill: #0e1b2f;
+      stroke: var(--cyan);
+    }
+
+    .nb-jenkins {
+      fill: #1d1532;
+      stroke: var(--purple);
+    }
+
+    .nb-mon {
+      fill: #1e1532;
+      stroke: var(--purple);
+    }
+
+    .nb-app {
+      fill: #0a202a;
+      stroke: var(--green);
+    }
+
+    .nb-rds {
+      fill: #1f1812;
+      stroke: var(--accent);
+    }
+
+    .nb-sec {
+      fill: #0c1b2d;
+      stroke: var(--cyan);
+    }
+
+    .ntxt-main {
+      fill: #fff;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .ntxt-sub {
+      fill: var(--muted);
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      pointer-events: none;
+    }
+
+    .ntxt-acc {
+      fill: var(--cyan);
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      pointer-events: none;
+    }
+
+    .ntxt-green {
+      fill: var(--green);
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      pointer-events: none;
+    }
+
+    .s-line {
+      stroke: rgba(255, 255, 255, 0.2);
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .s-pulse {
+      stroke: var(--cyan);
+      stroke-dasharray: 6;
+      animation: dashPulse 18s linear infinite;
+    }
+
+    @keyframes dashPulse {
+      to {
+        stroke-dashoffset: -100;
+      }
+    }
+
+    .inspector {
+      background: rgba(13, 21, 39, 0.85);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .ins-head {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 6px;
+    }
+
+    .ins-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .ins-desc {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.7;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 14px;
+      margin-top: 40px;
+    }
+
+    .skcard {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: default;
+    }
+
+    .skcard:hover {
+      border-color: var(--bdo);
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 20px var(--glo);
+    }
+
+    .sk-icon {
+      font-size: 28px;
+      line-height: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .skcard:hover .sk-icon {
+      transform: scale(1.2) rotate(6deg);
+    }
+
+    .sk-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: .04em;
+    }
+
+    .sk-bar-bg {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .sk-bar {
+      height: 4px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      width: 0;
+      transition: width 1.3s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    /* Blog Grid */
+    .bgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 22px;
+      margin-top: 40px;
+    }
+
+    .bcard {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+    }
+
+    .bcard:hover {
+      border-color: var(--bdo);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px var(--glo);
+    }
+
+    .btag {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    .btitle {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .btitle a {
+      color: #fff;
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .btitle a:hover {
+      color: var(--cyan);
+    }
+
+    .bdesc {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .blink {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .blink:hover {
+      text-decoration: underline;
+    }
+
+    /* Contact Section */
+    .cgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 44px;
+      align-items: start;
+    }
+
+    .clinks {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .clink {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .clink:hover {
+      border-color: var(--bdo);
+      transform: translateX(6px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 20px var(--glo);
+    }
+
+    .clink-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--glo);
+      border: 1px solid var(--bdo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .clink-lbl {
+      font-size: 10px;
+      color: var(--muted);
+      font-family: 'Space Mono', monospace;
+      letter-spacing: .04em;
+      margin-bottom: 2px;
+    }
+
+    .clink-val {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .cnote {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cnote::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+    }
+
+    .cnote h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .cnote p {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .open-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--green);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 8px 16px;
+      border-radius: 6px;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .slink {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      padding: 9px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .slink:hover {
+      color: var(--cyan);
+      border-color: var(--bdo);
+      background: var(--glo);
+      transform: translateY(-2px);
+    }
+
+    /* Resume Modal */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(14px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-mask.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg2);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-head {
+      padding: 20px 26px;
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-head h3 {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      color: var(--cyan);
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 26px;
+      overflow-y: auto;
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.75;
+    }
+
+    .m-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .m-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      margin-bottom: 16px;
+    }
+
+    .m-sec {
+      margin-bottom: 18px;
+    }
+
+    .m-sec h4 {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: #fff;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--glass-border);
+      padding-bottom: 4px;
+    }
+
+    footer {
+      padding: 32px 48px;
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .fl {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .fl span {
+      color: var(--cyan);
+    }
+
+    .fr {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Left Cybernetic Floating Side Dock - Compact & Non-Overlapping */
+    .left-cyber-dock {
+      position: fixed;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 990;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: rgba(13, 21, 39, 0.92);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 10px 4px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 18px rgba(6, 182, 212, 0.18);
+      transition: all 0.3s ease;
+    }
+
+    .left-cyber-dock:hover {
+      border-color: var(--bdo);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75), 0 0 22px rgba(6, 182, 212, 0.35);
+    }
+
+    .dock-item {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      position: relative;
+      transition: all 0.25s ease;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+    }
+
+    .dock-item:hover,
+    .dock-item.active {
+      color: var(--cyan);
+      background: var(--glo);
+      border-color: var(--bdo);
+      transform: scale(1.15);
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+    }
+
+    .dock-sep {
+      width: 14px;
+      height: 1px;
+      background: var(--glass-border);
+      margin: 2px 0;
+    }
+
+    .dock-tooltip {
+      position: absolute;
+      left: 38px;
+      top: 50%;
+      transform: translateY(-50%) translateX(-8px);
+      background: #0d1527;
+      border: 1px solid var(--glass-border);
+      color: #fff;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+    }
+
+    .dock-item:hover .dock-tooltip {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    /* Left Content Clearance for Side Dock */
+    @media(min-width: 1280px) {
+      nav {
+        padding-left: 80px;
+      }
+
+      .hero-section {
+        padding-left: 85px;
+      }
+
+      section {
+        padding-left: 85px;
+      }
+    }
+
+    @media(max-width: 1279px) {
+      .left-cyber-dock {
+        display: none;
+      }
+    }
+
+    /* Right Side Floating Animated Docker Container Ship */
+    .right-cargo-vessel {
+      position: fixed;
+      right: 16px;
+      top: 48%;
+      transform: translateY(-50%);
+      z-index: 990;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: rgba(13, 21, 39, 0.88);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 14px 12px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65), 0 0 25px rgba(6, 182, 212, 0.2);
+      transition: all 0.35s ease;
+      width: 160px;
+      animation: shipFloat 4s ease-in-out infinite alternate;
+    }
+
+    .right-cargo-vessel:hover {
+      border-color: var(--bdo);
+      transform: translateY(-54%) scale(1.05);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), 0 0 35px rgba(6, 182, 212, 0.4);
+    }
+
+    @keyframes shipFloat {
+      0% {
+        transform: translateY(-50%) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-53%) rotate(-1deg);
+      }
+
+      100% {
+        transform: translateY(-47%) rotate(1deg);
+      }
+    }
+
+    .ship-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: var(--cyan);
+      background: var(--glo);
+      border: 1px solid var(--bdo);
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: .05em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .ship-svg-wrap {
+      width: 100%;
+      height: 90px;
+      margin: 2px 0;
+    }
+
+    .ship-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .ship-info {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.4;
+      width: 100%;
+    }
+
+    .ship-info strong {
+      color: var(--green);
+    }
+
+    /* Waves animation */
+    .wave-line {
+      stroke: var(--cyan);
+      stroke-dasharray: 4;
+      animation: waveMove 3s linear infinite;
+    }
+
+    @keyframes waveMove {
+      to {
+        stroke-dashoffset: -20;
+      }
+    }
+
+    @media(max-width: 1360px) {
+      .right-cargo-vessel {
+        display: none;
+      }
+    }
+
+    @media(max-width:960px) {
+      .hero-two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .about-wrap,
+      .cgrid {
+        grid-template-columns: 1fr;
+      }
+
+      .side-tracer-track {
+        display: none;
+      }
+    }
+
+    @media(max-width:768px) {
+      nav {
+        padding: 14px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-btn {
+        display: block;
+      }
+
+      .hero-section {
+        padding: 100px 20px 60px;
+      }
+
+      section {
+        padding: 60px 20px;
+      }
+
+      footer {
+        padding: 24px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Animated Scroll Tracer Bars -->
+  <div class="top-tracer" id="topTracer"></div>
+
+  <div class="side-tracer-track">
+    <div class="side-tracer-fill" id="sideTracerFill">
+      <div class="tracer-head"></div>
+    </div>
+  </div>
+
+  <!-- Ambient Gloss Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- RIGHT SIDE FLOATING ANIMATED DOCKER CARGO SHIP -->
+  <div class="right-cargo-vessel" id="rightCargoVessel">
+    <div class="ship-badge"><span class="ldot"></span>DOCKER VESSEL</div>
+    <div class="ship-svg-wrap">
+      <svg viewBox="0 0 160 90" class="ship-svg">
+        <!-- Water Waves -->
+        <path d="M 0 80 Q 20 76 40 80 T 80 80 T 120 80 T 160 80" fill="none" stroke="rgba(6,182,212,0.4)"
+          stroke-width="2" class="wave-line" />
+        <path d="M 0 85 Q 20 82 40 85 T 80 85 T 120 85 T 160 85" fill="none" stroke="rgba(168,85,247,0.3)"
+          stroke-width="1.5" />
+
+        <!-- Ship Hull -->
+        <path d="M 15 62 L 145 62 L 130 78 L 30 78 Z" fill="#0e1b2f" stroke="var(--cyan)" stroke-width="1.5" />
+        <line x1="20" y1="67" x2="140" y2="67" stroke="rgba(249,115,22,0.8)" stroke-width="2" />
+
+        <!-- Stacked Containers Row 1 (Bottom) -->
+        <rect x="35" y="48" width="22" height="13" rx="1" fill="#f97316" stroke="#000" stroke-width="0.5" />
+        <text x="46" y="57" font-size="6" fill="#fff" font-family="monospace" text-anchor="middle">DCK</text>
+
+        <rect x="59" y="48" width="22" height="13" rx="1" fill="#10b981" stroke="#000" stroke-width="0.5" />
+        <text x="70" y="57" font-size="6" fill="#fff" font-family="monospace" text-anchor="middle">K8S</text>
+
+        <rect x="83" y="48" width="22" height="13" rx="1" fill="#a855f7" stroke="#000" stroke-width="0.5" />
+        <text x="94" y="57" font-size="6" fill="#fff" font-family="monospace" text-anchor="middle">AWS</text>
+
+        <!-- Stacked Containers Row 2 (Middle) -->
+        <rect x="46" y="34" width="22" height="13" rx="1" fill="#06b6d4" stroke="#000" stroke-width="0.5" />
+        <text x="57" y="43" font-size="6" fill="#000" font-family="monospace" font-weight="bold"
+          text-anchor="middle">EC2</text>
+
+        <rect x="70" y="34" width="22" height="13" rx="1" fill="#3b82f6" stroke="#000" stroke-width="0.5" />
+        <text x="81" y="43" font-size="6" fill="#fff" font-family="monospace" text-anchor="middle">RDS</text>
+
+        <!-- Stacked Container Row 3 (Top) -->
+        <rect x="59" y="20" width="22" height="13" rx="1" fill="#eab308" stroke="#000" stroke-width="0.5" />
+        <text x="70" y="29" font-size="6" fill="#000" font-family="monospace" font-weight="bold"
+          text-anchor="middle">JENK</text>
+
+        <!-- Ship Control Tower / Bridge -->
+        <rect x="110" y="36" width="18" height="25" fill="#17233f" stroke="var(--cyan)" stroke-width="1" />
+        <rect x="114" y="40" width="10" height="5" fill="#eab308" />
+        <!-- Mast & Beacon -->
+        <line x1="124" y1="22" x2="124" y2="36" stroke="#94a3b8" stroke-width="1.5" />
+        <circle cx="124" cy="21" r="2" fill="#ef4444" />
+      </svg>
+    </div>
+    <div class="ship-info">Cargo: <strong>48 Containers</strong><br>Status: <strong>PROD SAILING</strong></div>
+  </div>
+
+  <!-- LEFT CYBERNETIC FLOATING SIDE DOCK -->
+  <div class="left-cyber-dock" id="leftCyberDock">
+    <a href="#hero" class="dock-item active"><span class="dock-tooltip">01. Home</span>🏠</a>
+    <a href="#about" class="dock-item"><span class="dock-tooltip">02. About</span>👤</a>
+    <a href="#experience" class="dock-item"><span class="dock-tooltip">03. Experience</span>💼</a>
+    <a href="#projects" class="dock-item"><span class="dock-tooltip">04. Case Studies</span>⚡</a>
+    <a href="#architecture" class="dock-item"><span class="dock-tooltip">05. Cloud Topology</span>☁️</a>
+    <a href="#skills" class="dock-item"><span class="dock-tooltip">06. Tech Stack</span>🛠️</a>
+    <a href="#blog" class="dock-item"><span class="dock-tooltip">07. Articles</span>📝</a>
+    <a href="#contact" class="dock-item"><span class="dock-tooltip">08. Contact</span>📬</a>
+    <div class="dock-sep"></div>
+    <a href="https://github.com/JibanKumarSwain" target="_blank" class="dock-item"><span
+        class="dock-tooltip">GitHub</span>🐙</a>
+    <a href="https://www.linkedin.com/in/jiban-kumar-swain-95a2411b1/" target="_blank" class="dock-item"><span
+        class="dock-tooltip">LinkedIn</span>💼</a>
+    <a href="https://jibankumar.hashnode.dev/" target="_blank" class="dock-item"><span class="dock-tooltip">Hashnode
+        Blog</span>✍️</a>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <a class="nav-logo" href="#hero">JKS<span>.devops</span></a>
+    <ul class="nav-links">
+      <li><a href="#hero" class="nav-item active">Home</a></li>
+      <li><a href="#about" class="nav-item">About</a></li>
+      <li><a href="#experience" class="nav-item">Experience</a></li>
+      <li><a href="#projects" class="nav-item">Case Studies</a></li>
+      <li><a href="#architecture" class="nav-item highlight-nav">Cloud Topology</a></li>
+      <li><a href="#skills" class="nav-item">Skills</a></li>
+      <li><a href="#blog" class="nav-item">Blog</a></li>
+      <li><a href="#contact" class="nav-item">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-cta" id="btnOpenResume">Resume</button>
+      <button class="mobile-btn" id="btnMobileToggle">&#9776;</button>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <button class="drawer-close" id="btnDrawerClose">&times;</button>
+    <div class="drawer-links">
+      <a href="#hero" onclick="closeDrawer()">01. Home</a>
+      <a href="#about" onclick="closeDrawer()">02. About &amp; Credentials</a>
+      <a href="#experience" onclick="closeDrawer()">03. Work Experience</a>
+      <a href="#projects" onclick="closeDrawer()">04. Case Studies</a>
+      <a href="#architecture" onclick="closeDrawer()">05. Cloud Topology</a>
+      <a href="#skills" onclick="closeDrawer()">06. Tech Stack</a>
+      <a href="#blog" onclick="closeDrawer()">07. Articles</a>
+      <a href="#contact" onclick="closeDrawer()">08. Contact &amp; Hire</a>
+    </div>
+  </div>
+
+  <!-- SINGLE SEAMLESS PAGE CONTENT -->
+
+  <!-- SECTION 1: HERO (LIVE COMMAND CENTER VIBE) -->
+  <section id="hero" class="hero-section">
+    <div class="hero-grid"></div>
+    <div class="radar-scan"></div>
+
+    <div class="hero-two-col">
+      <!-- Left Hero Info -->
+      <div class="hero-inner reveal-left">
+
+        <!-- Live Operations Status Banner -->
+        <div class="live-ops-bar">
+          <div class="live-ops-tag"><span class="ldot"></span>SYSTEM STATUS: ONLINE (100% HEALTH)</div>
+          <div class="live-ops-info">Latency: 18ms · <span id="liveClock">IST --:--:--</span></div>
+        </div>
+
+        <h1 class="hero-name">Jiban Kumar<br><span class="acc">Swain</span></h1>
+        <p class="hero-role">// <span>Senior DevOps &amp; Cloud Engineer</span> · AWS · Kubernetes · CI/CD · Terraform
+        </p>
+        <p class="hero-loc">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          Gurgaon, Haryana, India · Live Operations Center
+        </p>
+        <p class="hero-desc">DevOps Engineer with <strong>3+ years of production experience</strong> designing,
+          automating, and managing scalable cloud infrastructure on AWS. Currently owning cloud infrastructure at
+          <strong>Bidinn</strong> and previously at <strong>Axeno Consulting</strong>. <strong>AWS Certified SAA ·
+            B.Tech CSE 2022.</strong>
+        </p>
+        <div class="hero-btns">
+          <a class="btn-p" href="#architecture">Cloud Topology ↗</a>
+          <a class="btn-s" href="#projects">Case Studies</a>
+          <a class="btn-s" href="https://github.com/JibanKumarSwain" target="_blank">GitHub ↗</a>
+          <a class="btn-s" href="https://jibankumar.hashnode.dev/" target="_blank">Blog ↗</a>
+        </div>
+        <div class="hero-stats reveal">
+          <div>
+            <div class="hs-val">3<em>+</em></div>
+            <div class="hs-lbl">Years Exp.</div>
+          </div>
+          <div>
+            <div class="hs-val" style="color:#4ade80;">99<em style="color:#10b981;">.</em>9%</div>
+            <div class="hs-lbl">RDS Uptime</div>
+          </div>
+          <div>
+            <div class="hs-val" style="color:#f87171;">50<em style="color:#ef4444;">%</em></div>
+            <div class="hs-lbl">Faster Deploys</div>
+          </div>
+          <div>
+            <div class="hs-val" style="color:#60a5fa;">-40<em style="color:#60a5fa;">%</em></div>
+            <div class="hs-lbl">Issue Detection</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Interactive CLI Terminal with Live Feed -->
+      <div class="term-card reveal-right">
+        <div class="term-head">
+          <div class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+          </div>
+          <div class="term-title">jiban@aws-cluster-node-01:~</div>
+          <div class="term-live">REAL-TIME STREAMING CLI</div>
+        </div>
+        <div class="term-body" id="termOutput">
+          <div class="t-line t-sys">[LIVE FEED] System Connected. Type <span style="color:var(--cyan);">'help'</span> or
+            select interactive triggers below.</div>
+          <div class="t-line"><span class="t-usr">jiban@aws-cluster</span>:<span class="t-dir">~</span>$ kubectl get
+            pods --all-namespaces</div>
+          <div class="t-line t-out"><span class="t-tag g">running</span> aws-microservices-prod-7f98b 2/2 UP 42d IP:
+            10.0.4.12</div>
+          <div class="t-line t-out"><span class="t-tag g">running</span> nginx-ingress-proxy-4b21a 1/1 UP 42d IP:
+            10.0.2.88</div>
+          <div class="t-line t-out"><span class="t-tag g">running</span> kubernetes-eks-worker-01 3/3 UP 120d IP:
+            10.0.3.45</div>
+          <div class="t-line t-out"><span class="t-tag g">running</span> prometheus-stack-01 1/1 UP 90d IP: 10.0.5.101
+          </div>
+        </div>
+        <div class="term-quick">
+          <span class="t-lbl">Live Triggers:</span>
+          <button class="tbtn" data-cmd="skills">skills</button>
+          <button class="tbtn" data-cmd="kubectl get pods">kubectl get pods</button>
+          <button class="tbtn" data-cmd="aws status">aws status</button>
+          <button class="tbtn" data-cmd="cat resume">cat resume</button>
+          <button class="tbtn" data-cmd="clear">clear</button>
+        </div>
+        <div class="term-in-row">
+          <span class="t-sym">$</span>
+          <input type="text" id="termInput" placeholder="Type a live command (e.g. help, skills, contact)..."
+            autocomplete="off" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ABOUT -->
+  <section id="about">
+    <div class="sec">
+      <div class="stag reveal">// 01. about me</div>
+      <h2 class="stitle reveal">Who I <em>Am</em> &amp; Credentials</h2>
+      <div class="about-wrap">
+        <div class="reveal-left">
+          <p class="about-p">I'm <strong>Jiban Kumar Swain</strong>, a DevOps Engineer based in Gurgaon, Haryana with 3+
+            years of hands-on production experience. I specialize in CI/CD pipeline development using Jenkins,
+            containerization with Docker, and infrastructure provisioning using Terraform on AWS.</p>
+          <p class="about-p">Currently at <strong>Bidinn (Noida, Sector-65)</strong> — owning the full cloud stack: EC2,
+            RDS (MySQL), S3, VPC, IAM, CloudWatch, Nginx reverse proxy, Docker/Kubernetes deployments, and a Prometheus
+            + Grafana monitoring stack.</p>
+          <p class="about-p">Previously at <strong>Axeno Consulting (Noida, Sector-136)</strong> — designing Terraform
+            infrastructure, EKS clusters, and automated Jenkins pipelines.</p>
+          <p class="about-p">I graduated with a <strong>B.Tech in Computer Science Engineering (2022)</strong> from
+            Nalanda Institute of Technology, Bhubaneswar. I also write DevOps articles on Hashnode at
+            <em>jibankumar.hashnode.dev</em>.
+          </p>
+          <div class="checks">
+            <div class="chk">
+              <div class="chk-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#06b6d4"
+                  stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></div>Reduced deployment time by ~50% with automated Jenkins CI/CD pipelines
+            </div>
+            <div class="chk">
+              <div class="chk-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#06b6d4"
+                  stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></div>Containerized 100% of environments using Docker &amp; Docker Compose
+            </div>
+            <div class="chk">
+              <div class="chk-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#06b6d4"
+                  stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></div>Cut issue detection time by 40% via CloudWatch + Grafana + Prometheus
+            </div>
+            <div class="chk">
+              <div class="chk-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#06b6d4"
+                  stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></div>Reduced latency ~30% by configuring Nginx as reverse proxy
+            </div>
+            <div class="chk">
+              <div class="chk-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#06b6d4"
+                  stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></div>Eliminated hardcoded credentials via AWS Secrets Manager
+            </div>
+            <div class="chk">
+              <div class="chk-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#06b6d4"
+                  stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></div>AWS Certified Solution Architect Associate (SAA)
+            </div>
+          </div>
+        </div>
+        <div class="reveal-right">
+          <div class="stat-cards">
+            <div class="sc">
+              <div class="sc-lbl">Experience</div>
+              <div class="sc-val">3<em>+</em></div>
+              <div class="sc-note">Years in DevOps</div>
+            </div>
+            <div class="sc">
+              <div class="sc-lbl">RDS Uptime</div>
+              <div class="sc-val" style="color:#4ade80;font-size:26px;margin-top:6px;">99.9%</div>
+              <div class="sc-note">Maintained SLA</div>
+            </div>
+            <div class="sc">
+              <div class="sc-lbl">Deploy Speed</div>
+              <div class="sc-val" style="color:#f87171;">+50<em style="color:#ef4444;">%</em></div>
+              <div class="sc-note">Via CI/CD</div>
+            </div>
+            <div class="sc">
+              <div class="sc-lbl">Monitoring</div>
+              <div class="sc-val" style="color:#60a5fa;font-size:22px;margin-top:8px;">-40%</div>
+              <div class="sc-note">Detection time</div>
+            </div>
+          </div>
+          <div class="iblock">
+            <div class="iblock-title">Certifications</div>
+            <div class="iitem"><span class="idot" style="background:#f97316;color:#f97316;"></span>AWS Certified
+              Solution Architect Associate (SAA)</div>
+            <div class="iitem"><span class="idot" style="background:#fb923c;color:#fb923c;"></span>AWS Achievement —
+              Amazon Web Services</div>
+            <div class="iitem"><span class="idot" style="background:#60a5fa;color:#60a5fa;"></span>Risk Management &amp;
+              Information Systems Control (Cybrary)</div>
+          </div>
+          <div class="iblock">
+            <div class="iblock-title">Education</div>
+            <div class="iitem"><span class="idot" style="background:#a78bfa;color:#a78bfa;"></span>B.Tech — Computer
+              Science Engineering, 2022</div>
+            <div class="iitem" style="font-size:11px;color:var(--muted);border-bottom:none;padding-left:14px;"><span
+                class="idot" style="background:transparent;color:transparent;"></span>Nalanda Institute of Technology,
+              Bhubaneswar, Odisha</div>
+          </div>
+          <div class="iblock">
+            <div class="iblock-title">Languages</div>
+            <div class="iitem"><span class="idot" style="background:#10b981;color:#10b981;"></span>English (Proficient)
+            </div>
+            <div class="iitem"><span class="idot" style="background:#10b981;color:#10b981;"></span>Hindi (Proficient)
+            </div>
+            <div class="iitem" style="border-bottom:none;"><span class="idot"
+                style="background:#10b981;color:#10b981;"></span>Odia (Proficient)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: EXPERIENCE -->
+  <section id="experience">
+    <div class="sec">
+      <div class="stag reveal">// 02. work timeline</div>
+      <h2 class="stitle reveal">Work <em>Experience</em></h2>
+      <p class="ssub reveal">Track record of designing, automating, and maintaining cloud infrastructure for enterprise
+        platforms.</p>
+
+      <div class="timeline">
+        <div class="titem cur reveal-scale">
+          <div class="t-card">
+            <div class="t-top">
+              <div>
+                <div class="t-co">Bidinn</div>
+                <div class="t-role">DevOps Engineer · Noida, Sector-65</div>
+              </div>
+              <div class="t-period">June 2024 – Present</div>
+            </div>
+            <div class="t-bullets">
+              <div class="t-bullet"><span class="t-bdot" style="background:var(--cyan);"></span>Designed and managed AWS
+                infrastructure (EC2, RDS, S3, VPC, IAM, CloudWatch) supporting 3+ environments (dev, staging,
+                production).</div>
+              <div class="t-bullet"><span class="t-bdot" style="background:var(--cyan);"></span>Built CI/CD pipelines
+                using Jenkins, reducing deployment time by ~50% and minimizing manual effort.</div>
+              <div class="t-bullet"><span class="t-bdot" style="background:var(--cyan);"></span>Containerized
+                applications using Docker &amp; Docker Compose, improving deployment consistency across 100% of
+                environments.</div>
+              <div class="t-bullet"><span class="t-bdot" style="background:var(--cyan);"></span>Managed MySQL databases
+                on AWS RDS with automated backups and monitoring, ensuring 99.9% availability.</div>
+              <div class="t-bullet"><span class="t-bdot" style="background:var(--cyan);"></span>Implemented centralized
+                logging and monitoring using CloudWatch, Grafana, and Prometheus — reducing issue detection time by 40%.
+              </div>
+              <div class="t-bullet"><span class="t-bdot" style="background:var(--cyan);"></span>Secured application
+                secrets using AWS Secrets Manager, eliminating hardcoded credentials.</div>
+              <div class="t-bullet"><span class="t-bdot" style="background:var(--cyan);"></span>Configured Nginx as
+                reverse proxy, improving request handling and reducing latency by ~30%.</div>
+            </div>
+            <div class="t-tags"><span class="ttag">AWS EC2/RDS/S3</span><span class="ttag">Jenkins</span><span
+                class="ttag">Docker</span><span class="ttag">Kubernetes</span><span class="ttag">Grafana</span><span
+                class="ttag">Prometheus</span><span class="ttag">Nginx</span><span class="ttag">Secrets Mgr</span></div>
+          </div>
+        </div>
+
+        <div class="titem past reveal-scale">
+          <div class="t-card">
+            <div class="t-top">
+              <div>
+                <div class="t-co">Axeno Consulting</div>
+                <div class="t-role">Software Engineer L1 (DevOps) · Noida, Sector-136</div>
+              </div>
+              <div class="t-period">June 2022 – Dec 2022</div>
+            </div>
+            <div class="t-bullets">
+              <div class="t-bullet"><span class="t-bdot" style="background:var(--cyan);"></span>Designed end-to-end
+                scalable AWS infrastructure using Terraform (IaC), ensuring high availability and fault tolerance.</div>
+              <div class="t-bullet"><span class="t-bdot" style="background:var(--cyan);"></span>Provisioned EC2, RDS,
+                S3, VPC, IAM, ECR for multi-environment deployments (dev, staging, production).</div>
+              <div class="t-bullet"><span class="t-bdot" style="background:var(--cyan);"></span>Containerized backend
+                microservices using Docker and deployed workloads on Kubernetes (EKS), improving scalability.</div>
+              <div class="t-bullet"><span class="t-bdot" style="background:var(--cyan);"></span>Built and maintained
+                Jenkins CI/CD pipelines — automating build, test, and deployment, reducing deploy time by ~50%.</div>
+              <div class="t-bullet"><span class="t-bdot" style="background:var(--cyan);"></span>Implemented AWS Secrets
+                Manager and IAM least-privilege policies for secure access control.</div>
+              <div class="t-bullet"><span class="t-bdot" style="background:var(--cyan);"></span>Set up Nginx reverse
+                proxy and CloudWatch monitoring, improving response time by ~40%.</div>
+            </div>
+            <div class="t-tags"><span class="ttag">Terraform</span><span class="ttag">EKS</span><span
+                class="ttag">Docker</span><span class="ttag">Jenkins</span><span class="ttag">ECR</span><span
+                class="ttag">IAM</span><span class="ttag">CloudWatch</span><span class="ttag">Nginx</span></div>
+          </div>
+        </div>
+
+        <div class="titem intern reveal-scale">
+          <div class="t-card">
+            <div class="t-top">
+              <div>
+                <div class="t-co">Axeno Consulting</div>
+                <div class="t-role">Software Intern (DevOps) · Noida (Internship)</div>
+              </div>
+              <div class="t-period">Internship</div>
+            </div>
+            <div class="t-bullets">
+              <div class="t-bullet"><span class="t-bdot" style="background:var(--purple);"></span>Trained across AWS
+                services: EC2, RDS, S3, Lambda, IAM, VPC, WAF, Route 53, CloudWatch, EFS, EBS, ECR.</div>
+              <div class="t-bullet"><span class="t-bdot" style="background:var(--purple);"></span>Managed Load
+                Balancers, EBS Volumes, and EFS for efficient resource allocation and scalability.</div>
+              <div class="t-bullet"><span class="t-bdot" style="background:var(--purple);"></span>Implemented least
+                privilege IAM roles and policies for secure access control.</div>
+              <div class="t-bullet"><span class="t-bdot" style="background:var(--purple);"></span>Automated deployment
+                pipelines using Jenkins and GitHub CI/CD for enterprise applications.</div>
+            </div>
+            <div class="t-tags"><span class="ttag b">AWS</span><span class="ttag b">Jenkins</span><span
+                class="ttag b">GitHub CI/CD</span><span class="ttag b">IAM</span><span
+                class="ttag b">CloudWatch</span><span class="ttag b">Terraform</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: PROJECTS -->
+  <section id="projects">
+    <div class="sec">
+      <div class="stag reveal">// 03. case studies</div>
+      <h2 class="stitle reveal">Company <em>Engineering</em> &amp; Work</h2>
+      <p class="ssub reveal">Production cloud infrastructure engineered across employers and platforms.</p>
+
+      <div class="filter-bar reveal">
+        <button class="fbtn active" data-filter="all">All Infrastructure</button>
+        <button class="fbtn" data-filter="aws">AWS Cloud</button>
+        <button class="fbtn" data-filter="kubernetes">Kubernetes / EKS</button>
+        <button class="fbtn" data-filter="terraform">Terraform IaC</button>
+        <button class="fbtn" data-filter="cicd">CI/CD Automation</button>
+        <button class="fbtn" data-filter="monitoring">Monitoring</button>
+      </div>
+
+      <div class="pgrid">
+        <!-- Bidinn Card -->
+        <div class="pcard ft reveal-scale" data-tags="aws cicd monitoring">
+          <div class="pcard-top">
+            <div class="pcard-ico">🏨</div><span class="ft-badge">Current Employer</span>
+          </div>
+          <div class="pcard-company">BIDINN</div>
+          <div class="pcard-title">Hotel Booking Platform Infrastructure</div>
+          <div class="pcard-sub">Noida Sector-65 · Ongoing</div>
+          <div class="pcard-desc">Full cloud infrastructure ownership for live hotel booking services. Manages EC2
+            fleet, RDS MySQL (99.9% uptime), S3, VPC, IAM, CI/CD via Jenkins, Docker containerization across all
+            environments, Nginx reverse proxy, and a full Prometheus + Grafana monitoring stack.</div>
+          <div class="pcard-tags"><span class="ptag">AWS EC2</span><span class="ptag">RDS MySQL</span><span
+              class="ptag">Jenkins</span><span class="ptag">Docker</span><span class="ptag">Nginx</span><span
+              class="ptag">Grafana</span><span class="ptag">Prometheus</span></div>
+          <a class="btn-arch-link" href="#architecture" onclick="setTopo('bidinn')">Inspect AWS Microservices Topology
+            ↗</a>
+        </div>
+
+        <!-- Axeno EKS Card -->
+        <div class="pcard ft reveal-scale" data-tags="aws kubernetes terraform cicd">
+          <div class="pcard-top">
+            <div class="pcard-ico">⚡</div><span class="ft-badge">Axeno Consulting</span>
+          </div>
+          <div class="pcard-company">AXENO CONSULTING</div>
+          <div class="pcard-title">AWS EKS &amp; Terraform Cloud Infrastructure</div>
+          <div class="pcard-sub">Noida Sector-136 · Production</div>
+          <div class="pcard-desc">Designed end-to-end scalable AWS infrastructure using Terraform IaC for
+            high-concurrency sports platforms. Provisioned multi-environment setups, EKS Kubernetes workloads, automated
+            Jenkins pipelines with Docker builds to ECR, AWS Secrets Manager, and CloudWatch observability.</div>
+          <div class="pcard-tags"><span class="ptag">Terraform</span><span class="ptag">AWS EKS</span><span
+              class="ptag">Jenkins</span><span class="ptag">Docker</span><span class="ptag">ECR</span><span
+              class="ptag">Secrets Mgr</span></div>
+          <a class="btn-arch-link" href="#architecture" onclick="setTopo('pro11')">Inspect AWS EKS Cluster Topology
+            ↗</a>
+        </div>
+
+        <!-- Axeno Digital Gold Card -->
+        <div class="pcard reveal-scale" data-tags="aws terraform monitoring">
+          <div class="pcard-top">
+            <div class="pcard-ico">🥇</div><span class="ft-badge">Axeno Consulting</span>
+          </div>
+          <div class="pcard-company">AXENO CONSULTING</div>
+          <div class="pcard-title">Digital Gold Enterprise Infrastructure</div>
+          <div class="pcard-sub">India &amp; Switzerland Platform</div>
+          <div class="pcard-desc">Infrastructure management for digital gold platforms. Server maintenance,
+            Terraform-based infra orchestration, CloudWatch monitoring and alerts ensuring high availability, security
+            compliance, and system stability.</div>
+          <div class="pcard-tags"><span class="ptag">Terraform</span><span class="ptag">AWS</span><span
+              class="ptag">CloudWatch</span><span class="ptag">EC2</span><span class="ptag">IAM</span><span
+              class="ptag">RDS</span></div>
+        </div>
+
+        <!-- CI/CD Cross Project Card -->
+        <div class="pcard reveal-scale" data-tags="cicd aws">
+          <div class="pcard-top">
+            <div class="pcard-ico">🔁</div>
+          </div>
+          <div class="pcard-company">DEVOPS AUTOMATION</div>
+          <div class="pcard-title">Multi-Branch CI/CD Automation Pipeline</div>
+          <div class="pcard-sub">Cross-Employer Engineering</div>
+          <div class="pcard-desc">Automated Jenkins pipelines across dev, staging, and production. Docker image builds,
+            automated testing, and seamless EC2/EKS deployments. Eliminated manual deploy steps and cut release cycle
+            time by ~50%.</div>
+          <div class="pcard-tags"><span class="ptag">Jenkins</span><span class="ptag">GitHub Actions</span><span
+              class="ptag">Docker</span><span class="ptag">Shell</span><span class="ptag">ECR</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: CLOUD TOPOLOGY VISUALIZER -->
+  <section id="architecture">
+    <div class="sec">
+      <div class="stag reveal">// 04. visual devops topology</div>
+      <h2 class="stitle reveal">Cloud <em>Architecture</em> Topology</h2>
+      <p class="ssub reveal">Click on nodes in the visual diagram to inspect infrastructure specifications and security
+        parameters.</p>
+
+      <div class="arch-switch reveal">
+        <button class="abtn active" id="btnTopoBidinn">☁️ AWS Microservices VPC Topology</button>
+        <button class="abtn" id="btnTopoPro11">☸️ AWS EKS Kubernetes Cluster Topology</button>
+      </div>
+
+      <div class="topo-box reveal-scale">
+        <!-- BIDINN SVG -->
+        <div class="topo-view active" id="viewTopoBidinn">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 880 500" class="arch-svg">
+              <rect x="20" y="20" width="840" height="460" rx="10" class="svg-vpc" />
+              <text x="36" y="44" class="svg-txt-vpc">AWS VPC Infrastructure (Region: ap-south-1)</text>
+
+              <!-- IGW -->
+              <g class="node-box" data-node="igw">
+                <rect x="390" y="35" width="100" height="36" rx="5" class="nb-igw" />
+                <text x="440" y="58" text-anchor="middle" class="ntxt-main">Internet GW</text>
+              </g>
+
+              <!-- Public Subnet -->
+              <rect x="40" y="90" width="800" height="150" rx="8" class="svg-sub-pub" />
+              <text x="54" y="112" class="svg-txt-sub">Public Subnet (10.0.1.0/24)</text>
+
+              <g class="node-box" data-node="nginx">
+                <rect x="80" y="135" width="180" height="75" rx="6" class="nb-nginx" />
+                <text x="170" y="165" text-anchor="middle" class="ntxt-main">Nginx Proxy Cluster</text>
+                <text x="170" y="185" text-anchor="middle" class="ntxt-sub">SSL / Latency -30%</text>
+              </g>
+
+              <g class="node-box" data-node="jenkins">
+                <rect x="350" y="135" width="180" height="75" rx="6" class="nb-jenkins" />
+                <text x="440" y="165" text-anchor="middle" class="ntxt-main">Jenkins CI/CD Node</text>
+                <text x="440" y="185" text-anchor="middle" class="ntxt-acc">Auto Deploy (-50% time)</text>
+              </g>
+
+              <g class="node-box" data-node="monitoring">
+                <rect x="620" y="135" width="180" height="75" rx="6" class="nb-mon" />
+                <text x="710" y="165" text-anchor="middle" class="ntxt-main">Prometheus + Grafana</text>
+                <text x="710" y="185" text-anchor="middle" class="ntxt-sub">Alerting (-40% MTTD)</text>
+              </g>
+
+              <!-- Private Subnet -->
+              <rect x="40" y="270" width="800" height="190" rx="8" class="svg-sub-priv" />
+              <text x="54" y="292" class="svg-txt-sub">Private Isolated Subnet (10.0.2.0/24)</text>
+
+              <g class="node-box" data-node="app">
+                <rect x="80" y="320" width="220" height="110" rx="6" class="nb-app" />
+                <text x="190" y="355" text-anchor="middle" class="ntxt-main">Docker Containers</text>
+                <text x="190" y="375" text-anchor="middle" class="ntxt-sub">Node.js Express APIs</text>
+                <text x="190" y="395" text-anchor="middle" class="ntxt-green">Docker Compose Mesh</text>
+              </g>
+
+              <g class="node-box" data-node="rds">
+                <rect x="380" y="320" width="200" height="110" rx="6" class="nb-rds" />
+                <text x="480" y="355" text-anchor="middle" class="ntxt-main">AWS RDS MySQL</text>
+                <text x="480" y="375" text-anchor="middle" class="ntxt-acc">Multi-AZ Backups</text>
+                <text x="480" y="395" text-anchor="middle" class="ntxt-green">99.9% Uptime SLA</text>
+              </g>
+
+              <g class="node-box" data-node="sec">
+                <rect x="630" y="320" width="170" height="110" rx="6" class="nb-sec" />
+                <text x="715" y="355" text-anchor="middle" class="ntxt-main">AWS Secrets Mgr &amp; S3</text>
+                <text x="715" y="375" text-anchor="middle" class="ntxt-sub">Zero Hardcoded Keys</text>
+              </g>
+
+              <!-- Connecting Lines -->
+              <path d="M 440 70 L 440 135" class="s-line" />
+              <path d="M 170 210 L 190 320" class="s-line s-pulse" />
+              <path d="M 440 210 L 190 320" class="s-line" />
+              <path d="M 300 375 L 380 375" class="s-line s-pulse" />
+              <path d="M 580 375 L 630 375" class="s-line" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- AXENO EKS SVG -->
+        <div class="topo-view" id="viewTopoPro11">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 880 500" class="arch-svg">
+              <rect x="20" y="20" width="840" height="460" rx="10" class="svg-vpc" />
+              <text x="36" y="44" class="svg-txt-vpc">AWS EKS Kubernetes Cluster Topology (Terraform IaC)</text>
+
+              <g class="node-box" data-node="eks">
+                <rect x="300" y="60" width="280" height="70" rx="6" class="nb-jenkins" />
+                <text x="440" y="92" text-anchor="middle" class="ntxt-main">AWS EKS Control Plane</text>
+                <text x="440" y="112" text-anchor="middle" class="ntxt-sub">Kubernetes API &amp; etcd</text>
+              </g>
+
+              <rect x="50" y="170" width="360" height="280" rx="8" class="svg-sub-pub" />
+              <text x="65" y="195" class="svg-txt-sub">Worker Node Group A (ap-south-1a)</text>
+
+              <g class="node-box" data-node="app">
+                <rect x="80" y="230" width="140" height="90" rx="5" class="nb-app" />
+                <text x="150" y="265" text-anchor="middle" class="ntxt-main">Backend API Pods</text>
+                <text x="150" y="285" text-anchor="middle" class="ntxt-green">HPA Autoscaled</text>
+              </g>
+
+              <rect x="470" y="170" width="360" height="280" rx="8" class="svg-sub-priv" />
+              <text x="485" y="195" class="svg-txt-sub">Worker Node Group B (ap-south-1b)</text>
+
+              <g class="node-box" data-node="app">
+                <rect x="500" y="230" width="140" height="90" rx="5" class="nb-app" />
+                <text x="570" y="265" text-anchor="middle" class="ntxt-main">API Pod Replicas</text>
+                <text x="570" y="285" text-anchor="middle" class="ntxt-sub">Multi-AZ Fault Tolerant</text>
+              </g>
+
+              <path d="M 440 130 L 440 170" class="s-line s-pulse" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Node Details Inspector -->
+        <div class="inspector">
+          <div class="ins-head">// NODE INSPECTOR</div>
+          <div class="ins-title" id="nodeTitle">Click any component in the visual diagram above</div>
+          <div class="ins-desc" id="nodeDesc">Select Nginx Proxy, RDS MySQL, Prometheus, Jenkins, or Docker Containers
+            to inspect specifications, uptime metrics, and configuration details.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: SKILLS -->
+  <section id="skills">
+    <div class="sec">
+      <div class="stag reveal">// 05. tech stack</div>
+      <h2 class="stitle reveal">Skills &amp; <em>Tools</em></h2>
+      <p class="ssub reveal">Technologies I work with daily to build, automate, and maintain production infrastructure.
+      </p>
+      <div class="skills-grid">
+        <div class="skcard reveal-scale">
+          <div class="sk-icon">☁️</div>
+          <div class="sk-name">AWS</div>
+          <div class="sk-bar-bg">
+            <div class="sk-bar" data-w="90"></div>
+          </div>
+        </div>
+        <div class="skcard reveal-scale">
+          <div class="sk-icon">🐳</div>
+          <div class="sk-name">Docker</div>
+          <div class="sk-bar-bg">
+            <div class="sk-bar" data-w="92"></div>
+          </div>
+        </div>
+        <div class="skcard reveal-scale">
+          <div class="sk-icon">☸️</div>
+          <div class="sk-name">Kubernetes</div>
+          <div class="sk-bar-bg">
+            <div class="sk-bar" data-w="82"></div>
+          </div>
+        </div>
+        <div class="skcard reveal-scale">
+          <div class="sk-icon">⚙️</div>
+          <div class="sk-name">Jenkins</div>
+          <div class="sk-bar-bg">
+            <div class="sk-bar" data-w="88"></div>
+          </div>
+        </div>
+        <div class="skcard reveal-scale">
+          <div class="sk-icon">🏗️</div>
+          <div class="sk-name">Terraform</div>
+          <div class="sk-bar-bg">
+            <div class="sk-bar" data-w="83"></div>
+          </div>
+        </div>
+        <div class="skcard reveal-scale">
+          <div class="sk-icon">🔧</div>
+          <div class="sk-name">Ansible</div>
+          <div class="sk-bar-bg">
+            <div class="sk-bar" data-w="76"></div>
+          </div>
+        </div>
+        <div class="skcard reveal-scale">
+          <div class="sk-icon">🐧</div>
+          <div class="sk-name">Linux</div>
+          <div class="sk-bar-bg">
+            <div class="sk-bar" data-w="93"></div>
+          </div>
+        </div>
+        <div class="skcard reveal-scale">
+          <div class="sk-icon">🔁</div>
+          <div class="sk-name">GitHub Actions</div>
+          <div class="sk-bar-bg">
+            <div class="sk-bar" data-w="85"></div>
+          </div>
+        </div>
+        <div class="skcard reveal-scale">
+          <div class="sk-icon">📊</div>
+          <div class="sk-name">Prometheus</div>
+          <div class="sk-bar-bg">
+            <div class="sk-bar" data-w="78"></div>
+          </div>
+        </div>
+        <div class="skcard reveal-scale">
+          <div class="sk-icon">📈</div>
+          <div class="sk-name">Grafana</div>
+          <div class="sk-bar-bg">
+            <div class="sk-bar" data-w="78"></div>
+          </div>
+        </div>
+        <div class="skcard reveal-scale">
+          <div class="sk-icon">🐙</div>
+          <div class="sk-name">Docker Compose</div>
+          <div class="sk-bar-bg">
+            <div class="sk-bar" data-w="90"></div>
+          </div>
+        </div>
+        <div class="skcard reveal-scale">
+          <div class="sk-icon">📜</div>
+          <div class="sk-name">Shell / Bash</div>
+          <div class="sk-bar-bg">
+            <div class="sk-bar" data-w="84"></div>
+          </div>
+        </div>
+        <div class="skcard reveal-scale">
+          <div class="sk-icon">🐍</div>
+          <div class="sk-name">Python</div>
+          <div class="sk-bar-bg">
+            <div class="sk-bar" data-w="70"></div>
+          </div>
+        </div>
+        <div class="skcard reveal-scale">
+          <div class="sk-icon">🔀</div>
+          <div class="sk-name">Git / GitHub</div>
+          <div class="sk-bar-bg">
+            <div class="sk-bar" data-w="88"></div>
+          </div>
+        </div>
+        <div class="skcard reveal-scale">
+          <div class="sk-icon">🌐</div>
+          <div class="sk-name">Nginx</div>
+          <div class="sk-bar-bg">
+            <div class="sk-bar" data-w="80"></div>
+          </div>
+        </div>
+        <div class="skcard reveal-scale">
+          <div class="sk-icon">🔐</div>
+          <div class="sk-name">Secrets Manager</div>
+          <div class="sk-bar-bg">
+            <div class="sk-bar" data-w="80"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: BLOG -->
+  <section id="blog">
+    <div class="sec">
+      <div class="stag reveal">// 06. technical articles</div>
+      <h2 class="stitle reveal">DevOps <em>Articles</em> &amp; Notes</h2>
+      <p class="ssub reveal">Published on Hashnode (<a href="https://jibankumar.hashnode.dev/" target="_blank"
+          style="color:var(--cyan)">jibankumar.hashnode.dev ↗</a>).</p>
+
+      <div class="bgrid">
+        <div class="bcard reveal-scale">
+          <div>
+            <div class="btag">AWS &amp; KUBERNETES</div>
+            <h3 class="btitle"><a href="https://jibankumar.hashnode.dev/" target="_blank">Provisioning AWS EKS Clusters
+                via Modular Terraform IaC</a></h3>
+            <p class="bdesc">Guide to writing modular HCL scripts for Amazon EKS, setting up kubectl contexts, and
+              configuring Nginx Ingress controllers.</p>
+          </div>
+          <a class="blink" href="https://jibankumar.hashnode.dev/" target="_blank">Read Article ↗</a>
+        </div>
+
+        <div class="bcard reveal-scale">
+          <div>
+            <div class="btag">CI/CD AUTOMATION</div>
+            <h3 class="btitle"><a href="https://jibankumar.hashnode.dev/" target="_blank">Multi-Branch Zero-Downtime
+                Jenkins CI/CD Pipelines</a></h3>
+            <p class="bdesc">Building automated Jenkins pipelines that handle Docker container compilation, automated
+              testing, and seamless EC2 deployment.</p>
+          </div>
+          <a class="blink" href="https://jibankumar.hashnode.dev/" target="_blank">Read Article ↗</a>
+        </div>
+
+        <div class="bcard reveal-scale">
+          <div>
+            <div class="btag">MONITORING</div>
+            <h3 class="btitle"><a href="https://jibankumar.hashnode.dev/" target="_blank">Prometheus Node Exporter &amp;
+                Grafana Alerting</a></h3>
+            <p class="bdesc">Configuring Prometheus metric collection, building real-time Grafana dashboard panels, and
+              configuring instant alert triggers.</p>
+          </div>
+          <a class="blink" href="https://jibankumar.hashnode.dev/" target="_blank">Read Article ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: CONTACT -->
+  <section id="contact">
+    <div class="sec">
+      <div class="stag reveal">// 07. get in touch</div>
+      <h2 class="stitle reveal">Let's <em>Connect</em></h2>
+      <p class="ssub reveal">Open to DevOps, Cloud Infrastructure, and SRE roles. Reach out directly — I respond fast.
+      </p>
+      <div class="cgrid">
+        <div class="clinks reveal-left">
+          <a class="clink" href="mailto:swainjiban2017@gmail.com">
+            <div class="clink-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#06b6d4"
+                stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="M2 7l10 7 10-7" />
+              </svg></div>
+            <div>
+              <div class="clink-lbl">Email</div>
+              <div class="clink-val">swainjiban2017@gmail.com</div>
+            </div>
+          </a>
+          <a class="clink" href="tel:+919348422867">
+            <div class="clink-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#06b6d4"
+                stroke-width="2">
+                <path
+                  d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012.18 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.1a16 16 0 006 6l.51-.51a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+              </svg></div>
+            <div>
+              <div class="clink-lbl">Phone</div>
+              <div class="clink-val">+91 93484 22867</div>
+            </div>
+          </a>
+          <a class="clink" href="https://www.linkedin.com/in/jiban-kumar-swain-95a2411b1/" target="_blank">
+            <div class="clink-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="#06b6d4">
+                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
+                <circle cx="4" cy="4" r="2" />
+              </svg></div>
+            <div>
+              <div class="clink-lbl">LinkedIn</div>
+              <div class="clink-val">Jiban Kumar Swain</div>
+            </div>
+          </a>
+          <a class="clink" href="https://github.com/JibanKumarSwain" target="_blank">
+            <div class="clink-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="#06b6d4">
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
+              </svg></div>
+            <div>
+              <div class="clink-lbl">GitHub</div>
+              <div class="clink-val">github.com/JibanKumarSwain</div>
+            </div>
+          </a>
+          <a class="clink" href="https://jibankumar.hashnode.dev/" target="_blank">
+            <div class="clink-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#06b6d4"
+                stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg></div>
+            <div>
+              <div class="clink-lbl">Blog · Hashnode</div>
+              <div class="clink-val">jibankumar.hashnode.dev</div>
+            </div>
+          </a>
+        </div>
+        <div class="cnote reveal-right">
+          <h3>Currently available for new roles</h3>
+          <p>I bring 3+ years of hands-on production DevOps experience — from owning full AWS infrastructure at Bidinn
+            to deploying EKS clusters at Axeno Consulting. I'm actively seeking DevOps Engineer, Cloud Engineer, or SRE
+            roles.</p>
+          <div class="open-pill"><span class="ldot"></span>Open to work · Full-time / Contract</div>
+          <div class="social-row">
+            <a class="slink" href="https://github.com/JibanKumarSwain" target="_blank">GitHub ↗</a>
+            <a class="slink" href="https://jibankumar.hashnode.dev/" target="_blank">Blog ↗</a>
+            <a class="slink" href="https://www.linkedin.com/in/jiban-kumar-swain-95a2411b1/" target="_blank">LinkedIn
+              ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME MODAL -->
+  <div class="modal-mask" id="resumeModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>📄 RESUME PREVIEW — JIBAN KUMAR SWAIN</h3>
+        <button class="modal-close" id="btnCloseResume">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="m-title">Jiban Kumar Swain</div>
+        <div class="m-sub">DevOps Engineer | AWS Certified | Gurgaon, Haryana</div>
+        <p style="font-size:12px;margin-bottom:14px;">swainjiban2017@gmail.com · +91 93484 22867 ·
+          linkedin.com/in/jiban-kumar-swain-95a2411b1</p>
+
+        <div class="m-sec">
+          <h4>EXPERIENCE HIGHLIGHTS</h4>
+          <p><strong>DevOps Engineer — Bidinn (2024–Present):</strong> Own production AWS infra (EC2, RDS, S3, VPC,
+            CloudWatch), automated Jenkins CI/CD pipelines (-50% deploy time), Prometheus + Grafana monitoring (-40%
+            MTTD).</p>
+          <p style="margin-top:6px;"><strong>Software Engineer L1 — Axeno Consulting (2022):</strong> Terraform IaC
+            cloud platform provisioning, AWS EKS Kubernetes deployments.</p>
+        </div>
+
+        <div class="m-sec">
+          <h4>EDUCATION &amp; CERTS</h4>
+          <p>• AWS Certified Solutions Architect Associate (SAA)</p>
+          <p>• B.Tech in Computer Science &amp; Engineering (2022) — Nalanda Institute of Technology</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="fl">Built by <span>Jiban Kumar Swain</span> · DevOps Engineer · Gurgaon, India</div>
+    <div class="fr">swainjiban2017@gmail.com · +91 93484 22867</div>
+  </footer>
+
+  <script>
+    // Live Real-Time IST Clock
+    function updateClock() {
+      const clockEl = document.getElementById('liveClock');
+      if (clockEl) {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('en-US', { hour12: false });
+        clockEl.textContent = `IST ${timeStr}`;
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Mobile Drawer Controller
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    document.getElementById('btnMobileToggle').addEventListener('click', () => mobileDrawer.classList.add('open'));
+    document.getElementById('btnDrawerClose').addEventListener('click', closeDrawer);
+    function closeDrawer() { mobileDrawer.classList.remove('open'); }
+
+    // Scroll Tracer & Progress Fill Engine
+    const topTracer = document.getElementById('topTracer');
+    const sideTracerFill = document.getElementById('sideTracerFill');
+    const navItems = document.querySelectorAll('.nav-item');
+    const sections = document.querySelectorAll('section');
+
+    function updateScrollTracer() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+      if (topTracer) topTracer.style.width = scrollPercent + '%';
+      if (sideTracerFill) sideTracerFill.style.height = scrollPercent + '%';
+
+      // Highlight active section nav link
+      let currentSec = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        const height = sec.offsetHeight;
+        if (scrollTop >= top && scrollTop < top + height) {
+          currentSec = sec.getAttribute('id');
+        }
+      });
+
+      navItems.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + currentSec);
+      });
+
+      const dockItems = document.querySelectorAll('.left-cyber-dock .dock-item');
+      dockItems.forEach(d => {
+        if (d.getAttribute('href') && d.getAttribute('href').startsWith('#')) {
+          d.classList.toggle('active', d.getAttribute('href') === '#' + currentSec);
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateScrollTracer);
+
+    // Intersection Observer for Scroll Reveals & Skill Meters
+    function triggerScrollObserver() {
+      const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+
+            // Fill skill bars
+            const skillBars = entry.target.querySelectorAll('.sk-bar');
+            skillBars.forEach(bar => {
+              const w = bar.getAttribute('data-w') + '%';
+              bar.style.width = w;
+            });
+          }
+        });
+      }, { threshold: 0.12 });
+
+      reveals.forEach(r => observer.observe(r));
+    }
+
+    // Initial Call
+    triggerScrollObserver();
+    updateScrollTracer();
+
+    // Terminal Simulator
+    const termInput = document.getElementById('termInput');
+    const termOutput = document.getElementById('termOutput');
+    const responses = {
+      'help': `<div class="t-line t-out"><span style="color:var(--cyan);">AVAILABLE COMMANDS:</span></div>
+           <div class="t-line t-out">• skills - Technical toolkit summary</div>
+           <div class="t-line t-out">• kubectl get pods - Kubernetes pod statuses</div>
+           <div class="t-line t-out">• aws status - AWS uptime and cluster SLA</div>
+           <div class="t-line t-out">• cat resume - Jiban's credentials</div>
+           <div class="t-line t-out">• clear - Clear output</div>`,
+      'skills': `<div class="t-line t-out"><span class="t-tag g">AWS</span> EC2, RDS, S3, VPC, IAM, EKS, ECR, CloudWatch, Secrets Manager</div>
+             <div class="t-line t-out"><span class="t-tag g">DEVOPS</span> Docker, Kubernetes, Jenkins, Terraform, Prometheus, Grafana, Nginx</div>`,
+      'kubectl get pods': `<div class="t-line t-out"><span class="t-tag g">running</span> aws-microservices-prod-7f98b 2/2 UP 42d</div>
+                       <div class="t-line t-out"><span class="t-tag g">running</span> nginx-ingress-proxy-4b21a     1/1 UP 42d</div>
+                       <div class="t-line t-out"><span class="t-tag g">running</span> kubernetes-eks-worker-01       3/3 UP 120d</div>
+                       <div class="t-line t-out"><span class="t-tag g">running</span> prometheus-stack-01          1/1 UP 90d</div>`,
+      'aws status': `<div class="t-line t-out">AWS RDS Uptime: <span style="color:var(--green)">99.9% SLA</span></div>
+                 <div class="t-line t-out">CI/CD Deploy Speed: <span style="color:var(--accent)">+50% Faster Releases</span></div>`,
+      'cat resume': `<div class="t-line t-out">Jiban Kumar Swain — DevOps Engineer (3+ Yrs Exp)</div>
+                 <div class="t-line t-out">AWS Certified SAA | B.Tech CSE 2022</div>`
+    };
+
+    // Live Terminal Streaming Log Ticker
+    const liveLogs = [
+      '<span class="t-tag g">LOG</span> Healthcheck GET /api/v1/health -> 200 OK (11ms)',
+      '<span class="t-tag g">METRIC</span> Prometheus scraped 142 node exporter metrics (0.00ms lag)',
+      '<span class="t-tag g">K8S</span> HPA verified CPU load: 24% (Desired replicas: 3/3)',
+      '<span class="t-tag g">AWS</span> RDS MySQL Multi-AZ Sync Status: IN-SYNC (0.00ms delay)',
+      '<span class="t-tag g">INGRESS</span> Nginx SSL Proxy handled 1,480 req/sec (0 errors)'
+    ];
+    let logIdx = 0;
+    setInterval(() => {
+      if (termOutput && termOutput.children.length < 18) {
+        const l = document.createElement('div');
+        l.className = 't-line t-out';
+        const timeStr = new Date().toLocaleTimeString('en-US', { hour12: false });
+        l.innerHTML = `<span style="color:var(--dim)">[${timeStr}]</span> ${liveLogs[logIdx % liveLogs.length]}`;
+        termOutput.appendChild(l);
+        termOutput.scrollTop = termOutput.scrollHeight;
+        logIdx++;
+      }
+    }, 4500);
+
+    function runCmd(raw) {
+      const c = raw.trim().toLowerCase();
+      if (c === 'clear') { termOutput.innerHTML = `<div class="t-line t-sys">Terminal cleared.</div>`; return; }
+      const p = document.createElement('div');
+      p.className = 't-line';
+      p.innerHTML = `<span class="t-usr">jiban@aws-cluster</span>:<span class="t-dir">~</span>$ ${raw}`;
+      termOutput.appendChild(p);
+      const r = document.createElement('div');
+      r.innerHTML = responses[c] || `<div class="t-line t-out">command not found: ${raw}. Type 'help' for list.</div>`;
+      termOutput.appendChild(r);
+      termOutput.scrollTop = termOutput.scrollHeight;
+    }
+
+    if (termInput) {
+      termInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { runCmd(termInput.value); termInput.value = ''; }
+      });
+    }
+    document.querySelectorAll('.tbtn').forEach(b => b.addEventListener('click', () => runCmd(b.getAttribute('data-cmd'))));
+
+    // Project Filters
+    document.querySelectorAll('.fbtn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.fbtn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const f = b.getAttribute('data-filter');
+        document.querySelectorAll('.pcard').forEach(c => {
+          const t = c.getAttribute('data-tags') || '';
+          c.style.display = (f === 'all' || t.includes(f)) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Architecture Switcher & Inspector
+    const btnBidinn = document.getElementById('btnTopoBidinn');
+    const btnPro11 = document.getElementById('btnTopoPro11');
+    const viewBidinn = document.getElementById('viewTopoBidinn');
+    const viewPro11 = document.getElementById('viewTopoPro11');
+    const nodeTitle = document.getElementById('nodeTitle');
+    const nodeDesc = document.getElementById('nodeDesc');
+
+    function setTopo(t) {
+      if (t === 'bidinn') {
+        btnBidinn.classList.add('active'); btnPro11.classList.remove('active');
+        viewBidinn.classList.add('active'); viewPro11.classList.remove('active');
+      } else {
+        btnPro11.classList.add('active'); btnBidinn.classList.remove('active');
+        viewPro11.classList.add('active'); viewBidinn.classList.remove('active');
+      }
+    }
+    if (btnBidinn) btnBidinn.addEventListener('click', () => setTopo('bidinn'));
+    if (btnPro11) btnPro11.addEventListener('click', () => setTopo('pro11'));
+
+    const nodeData = {
+      'igw': { t: 'AWS Internet Gateway (IGW)', d: 'VPC Gateway managing public HTTP/HTTPS routes protected by AWS Shield DDoS mitigation.' },
+      'nginx': { t: 'Nginx Reverse Proxy & SSL Cluster', d: 'Manages SSL termination, rate-limiting, and reverse proxy routing. Reduced latency by ~30%.' },
+      'jenkins': { t: 'Jenkins CI/CD Automation Node', d: 'Automated multi-stage deployment pipelines for Docker image compilation & EC2 updates. Reduced deployment time by ~50%.' },
+      'monitoring': { t: 'Prometheus + Grafana Observability', d: 'Node Exporter metrics collection and real-time operational dashboard alerting. Cut issue detection time by 40%.' },
+      'app': { t: 'Docker Containers (Microservices)', d: 'Isolated backend API workloads containerized using Docker & Docker Compose across 100% of environments.' },
+      'rds': { t: 'AWS RDS MySQL (Multi-AZ)', d: 'High-availability relational database with automated backups and 99.9% uptime SLA.' },
+      'sec': { t: 'AWS Secrets Manager & S3 Storage', d: 'Encrypted DB credentials storage (zero hardcoded keys) and media asset storage on S3.' },
+      'eks': { t: 'AWS EKS Kubernetes Control Plane', d: 'Managed Kubernetes v1.28 cluster provisioned using modular Terraform IaC.' }
+    };
+
+    document.querySelectorAll('.node-box').forEach(n => {
+      n.addEventListener('click', () => {
+        const k = n.getAttribute('data-node');
+        if (nodeData[k]) { nodeTitle.textContent = nodeData[k].t; nodeDesc.textContent = nodeData[k].d; }
+      });
+    });
+
+    // Resume Modal
+    const rModal = document.getElementById('resumeModal');
+    document.getElementById('btnOpenResume').addEventListener('click', () => rModal.classList.add('open'));
+    document.getElementById('btnCloseResume').addEventListener('click', () => rModal.classList.remove('open'));
+    rModal.addEventListener('click', e => { if (e.target === rModal) rModal.classList.remove('open'); });
+
+  </script>
+</body>
+
+</html>
